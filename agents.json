@@ -1,0 +1,18 @@
+{
+  "owner": "JustinHarrisAI",
+  "discovery_topic": "jhai-agent",
+  "agents": [
+    {
+      "repo": "fenrir",
+      "name": "Fenrir",
+      "does": "finds and verifies leads for B2B outreach",
+      "for": "founders and sales teams who build their own lists"
+    },
+    {
+      "repo": "ratatoskr",
+      "name": "Ratatoskr",
+      "does": "audits and fixes on-page and technical SEO",
+      "for": "small businesses and the people who run their websites"
+    }
+  ]
+}

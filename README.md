@@ -8,7 +8,7 @@ Free to download and run on your own stack. Each one ships from its own repo wit
 
 <!-- AGENTS:START -->
 - **Fenrir** (launching soon): finds and verifies leads for B2B outreach. For founders and sales teams who build their own lists.
-- **Ratatoskr** (launching soon): audits and fixes on-page and technical SEO. For small businesses and the people who run their websites.
+- **[Ratatoskr](https://github.com/JustinHarrisAI/ratatoskr#readme)** `v0.1.5`: audits and fixes on-page and technical SEO. For small businesses and the people who run their websites. [Install](https://github.com/JustinHarrisAI/ratatoskr#readme) · [Release notes](https://github.com/JustinHarrisAI/ratatoskr/releases/tag/v0.1.5)
 <!-- AGENTS:END -->
 
 New agents appear here automatically on their first release.

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild agent list from latest releases
+      - name: Rebuild agent list and latest writing
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_agents.py
@@ -32,5 +32,5 @@ jobs:
           git config user.name "jhai-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "Update public agents from latest releases"
+          git commit -m "Update public agents and latest writing"
           git push

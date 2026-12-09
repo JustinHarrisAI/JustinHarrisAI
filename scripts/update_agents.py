@@ -17,6 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
 CONFIG = os.path.join(ROOT, "agents.json")
 START, END = "<!-- AGENTS:START -->", "<!-- AGENTS:END -->"
+BSTART, BEND = "<!-- BLOG:START -->", "<!-- BLOG:END -->"
+FEED = "https://justinharris.ai/feed.xml"
 API = "https://api.github.com"
 
 
@@ -68,6 +70,27 @@ def line(owner, a):
     return f"- **{a['name']}** (launching soon): {a['does']}.{who}"
 
 
+def blog_block(n=3):
+    """Latest blog posts from the site feed. Only /blog/ links, never /work/."""
+    import xml.etree.ElementTree as ET
+    req = urllib.request.Request(FEED, headers={"User-Agent": "jhai-profile-updater"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        root = ET.fromstring(r.read())
+    out = []
+    for it in root.iter("item"):
+        link, title = (it.findtext("link") or "").strip(), (it.findtext("title") or "").strip()
+        if "/blog/" in link and title:
+            out.append(f"- [{title}]({link})")
+        if len(out) == n:
+            break
+    return "\n".join(out)
+
+
+def swap(text, start, end, block):
+    return re.sub(re.escape(start) + r".*?" + re.escape(end),
+                  lambda m: start + "\n" + block + "\n" + end, text, flags=re.S)
+
+
 def main():
     cfg = json.load(open(CONFIG))
     owner = cfg["owner"]
@@ -75,8 +98,13 @@ def main():
     agents += discovered(owner, cfg["discovery_topic"], {a["repo"] for a in agents})
     block = "\n".join(line(owner, a) for a in agents)
     text = open(README).read()
-    new = re.sub(re.escape(START) + r".*?" + re.escape(END),
-                 START + "\n" + block + "\n" + END, text, flags=re.S)
+    new = swap(text, START, END, block)
+    try:
+        posts = blog_block()
+        if posts:
+            new = swap(new, BSTART, BEND, posts)
+    except Exception as e:  # feed down: keep the last good list
+        print("Blog feed skipped:", e)
     if new == text:
         print("No change.")
         return 0

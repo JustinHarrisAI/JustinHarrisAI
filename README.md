@@ -13,6 +13,11 @@ Free to download and run on your own stack. Each one ships from its own repo wit
 
 New agents appear here automatically on their first release.
 
+#### Latest writing
+
+<!-- BLOG:START -->
+<!-- BLOG:END -->
+
 #### Work with JHAI
 
 - **Custom agents and installs:** want an agent built for your business, or one of these installed and tuned for you? [Start here](https://justinharris.ai/contact/).

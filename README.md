@@ -16,6 +16,9 @@ New agents appear here automatically on their first release.
 #### Latest writing
 
 <!-- BLOG:START -->
+- [AI Cold Email Personalization: What a Good One Looks Like](https://justinharris.ai/blog/ai-cold-email-personalization/)
+- [AI Skills Employees Need in 2027: What Service Business Owners Should Actually Build For](https://justinharris.ai/blog/ai-skills-employees-need-in-2027/)
+- [Data Annotation for AI Training: What It Costs and Who Actually Needs It](https://justinharris.ai/blog/data-annotation-ai-training/)
 <!-- BLOG:END -->
 
 #### Work with JHAI
